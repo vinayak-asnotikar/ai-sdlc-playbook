@@ -1,0 +1,23 @@
+# System Engineering & Vibe-Coding Rules (.continuerules / CLAUDE.md)
+
+## 1. File Size & Modularity Constraints (Anti-Truncation)
+- HARD LIMIT: No source file (`.ts`, `.tsx`, `.rs`) may exceed 250 lines of code.
+- Why: Keep context focused and diffs reviewable.
+- Every file MUST begin with a 3-line module header comment stating:
+  1. Purpose of this file.
+  2. Public exports / contracts.
+  3. Upstream dependencies.
+
+## 2. Language & Runtime Priorities
+- Default to **TypeScript (strict mode)** for web, APIs, and orchestration.
+- Default to **Rust (2021 edition)** for CLIs, parsers, tokenizers, compute kernels, and performance-critical loops.
+- Hardware agnosticism: Avoid mandatory proprietary GPU dependencies; retain portable execution paths.
+
+## 3. Contract-First Vibe Coding
+- Never generate implementation logic before updating `types.ts` (Zod/TypeScript) or `types.rs` (Rust structs).
+- When modifying an API route or data pipeline, update its contract, then tests, then implementation.
+
+## 4. Security & Dependency Hygiene
+- Do not invent dependency names; verify packages before adding them.
+- Never prefix secret keys, database URLs, or service-role tokens with `NEXT_PUBLIC_` or `VITE_`.
+- Never disable TLS verification to work around connection failures.
